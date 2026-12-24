@@ -1,0 +1,12 @@
+# BiasBuster
+
+> A free browser tool that marks wording in job posts that tends to put people off applying, says why, and suggests a swap.
+
+- It checks a fixed list of phrases about gender, age, culture and language, ability, and school or class.
+- It has no AI and no sense of context. A clean result does not prove a post is fair.
+- English only. Pasted text never leaves the browser.
+
+## Links
+
+- [Open BiasBuster](https://bias-buster-wheat.vercel.app/)
+- [Source code](https://github.com/SUPREME-AKASH-DEVELOPER/BiasBuster)

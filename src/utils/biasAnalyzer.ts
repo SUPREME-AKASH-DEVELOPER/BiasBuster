@@ -1,190 +1,128 @@
+export const groups = {
+  gender: { name: "Women", label: "Gendered words", color: "#C62F1B" },
+  age: { name: "Older and younger people", label: "Age", color: "#0E6B5C" },
+  background: { name: "People from elsewhere", label: "Culture and language", color: "#7A3FD0" },
+  ability: { name: "Disabled people", label: "Body and ability", color: "#1D5FD1" },
+  class: { name: "People without the 'right' school", label: "School and class", color: "#B5348B" },
+} as const;
 
-// Placeholder for bias analysis utility functions
-export interface BiasAnalysisResult {
-  biasedTerms: string[];
-  suggestions: Record<string, string>;
-  biasScore: number;
-  categorizedBias: Record<string, string[]>;
-  explanation: Record<string, string>;
+export type Group = keyof typeof groups;
+
+interface Entry {
+  term: string;
+  /** What to write instead. An empty string means the word can simply go. */
+  to: string;
+  why: string;
 }
 
-// Expanded bias dictionaries with more terms and categories
-const BIASED_TERMS = {
+const coded = "Reads as masculine-coded, which can make women less likely to apply.";
+const gendered = "Names one gender for a job anyone can do.";
+
+export const phrases: Record<Group, Entry[]> = {
   gender: [
-    'rockstar', 'ninja', 'chairman', 'mankind', 'manpower', 'manmade', 'man hours', 
-    'guys', 'businessmen', 'foremen', 'salesman', 'salesmen', 'fireman', 'policeman',
-    'workmanship', 'strong', 'assertive', 'ambitious', 'dominant'
+    { term: "rockstar", to: "skilled", why: coded },
+    { term: "rockstars", to: "skilled people", why: coded },
+    { term: "ninja", to: "expert", why: coded },
+    { term: "ninjas", to: "experts", why: coded },
+    { term: "dominant", to: "leading", why: coded },
+    { term: "assertive", to: "confident", why: coded },
+    { term: "ambitious", to: "motivated", why: coded },
+    { term: "strong", to: "good", why: coded },
+    { term: "guys", to: "team", why: "Many people hear this as men only." },
+    { term: "chairman", to: "chairperson", why: gendered },
+    { term: "salesman", to: "salesperson", why: gendered },
+    { term: "salesmen", to: "salespeople", why: gendered },
+    { term: "businessman", to: "businessperson", why: gendered },
+    { term: "businessmen", to: "businesspeople", why: gendered },
+    { term: "foreman", to: "supervisor", why: gendered },
+    { term: "foremen", to: "supervisors", why: gendered },
+    { term: "fireman", to: "firefighter", why: gendered },
+    { term: "policeman", to: "police officer", why: gendered },
+    { term: "workmanship", to: "craft", why: gendered },
+    { term: "manpower", to: "staff", why: gendered },
+    { term: "man hours", to: "work hours", why: gendered },
+    { term: "man-hours", to: "work hours", why: gendered },
+    { term: "manmade", to: "artificial", why: gendered },
+    { term: "mankind", to: "humanity", why: gendered },
   ],
   age: [
-    'young', 'recent graduate', 'energetic', 'digital native', 'fresh', 'junior', 
-    'seasoned professional', 'experienced', 'mature', 'veteran'
+    { term: "young", to: "", why: "Tells older applicants not to bother. The job rarely needs an age." },
+    { term: "energetic", to: "motivated", why: "Often read as a polite way to say young." },
+    { term: "high energy", to: "motivated", why: "Often read as a polite way to say young." },
+    { term: "dynamic", to: "adaptable", why: "Often read as a polite way to say young." },
+    { term: "digital native", to: "confident user of digital tools", why: "Means people who grew up online, so it rules out everyone older. Ask for the skill." },
+    { term: "digital natives", to: "confident users of digital tools", why: "Means people who grew up online, so it rules out everyone older. Ask for the skill." },
+    { term: "recent graduate", to: "early-career applicant", why: "Leaves out people who changed careers or graduated later." },
+    { term: "recent graduates", to: "early-career applicants", why: "Leaves out people who changed careers or graduated later." },
+    { term: "mature", to: "dependable", why: "Hints at an age rather than a quality." },
   ],
-  racial: [
-    'native speaker', 'cultural fit', 'urban', 'ghetto', 'articulate', 
-    'well-spoken', 'westernized', 'mainstream', 'nontraditional'
+  background: [
+    { term: "native speaker", to: "fluent speaker", why: "Rules out fluent people who learned the language later." },
+    { term: "native speakers", to: "fluent speakers", why: "Rules out fluent people who learned the language later." },
+    { term: "cultural fit", to: "match for how we work", why: "Vague enough to mean 'people like us'. Say which values matter." },
+    { term: "culture fit", to: "match for how we work", why: "Vague enough to mean 'people like us'. Say which values matter." },
+    { term: "articulate", to: "clear", why: "Often lands as surprise that someone speaks well." },
+    { term: "well-spoken", to: "clear", why: "Often means a particular accent." },
+    { term: "westernized", to: "", why: "Judges a culture, not a skill." },
+    { term: "nontraditional", to: "varied", why: "Assumes one background is the normal one." },
   ],
-  physical: [
-    'able-bodied', 'physically fit', 'attractive', 'presentable appearance', 'stamina',
-    'high energy', 'dynamic', 'active lifestyle'
+  ability: [
+    { term: "able-bodied", to: "able to do the tasks listed", why: "Excludes disabled people outright. List the tasks instead." },
+    { term: "physically fit", to: "able to do the tasks listed", why: "Excludes disabled people who can do the job. List the tasks instead." },
+    { term: "active lifestyle", to: "interest in the work", why: "Asks about life outside work, and assumes one kind of body." },
+    { term: "stamina", to: "focus", why: "Can put off people with a health condition who'd do the job well." },
+    { term: "attractive", to: "professional", why: "Judges a body, not the work." },
+    { term: "presentable appearance", to: "professional manner", why: "Judges looks. Describe the conduct you need." },
   ],
-  socio_economic: [
-    'ivy league', 'top-tier school', 'world-class university', 'prestigious degree',
-    'elite institution', 'traditional background'
-  ]
+  class: [
+    { term: "ivy league", to: "relevant", why: "Picks for family money as much as ability." },
+    { term: "prestigious", to: "relevant", why: "Prestige isn't a skill. Say what they need to know." },
+    { term: "top-tier school", to: "relevant course", why: "Shuts out able people who studied elsewhere, or taught themselves." },
+    { term: "top-tier university", to: "relevant course", why: "Shuts out able people who studied elsewhere, or taught themselves." },
+    { term: "world-class university", to: "relevant course", why: "Shuts out able people who studied elsewhere, or taught themselves." },
+    { term: "elite institution", to: "relevant course", why: "Shuts out able people who studied elsewhere, or taught themselves." },
+  ],
 };
 
-const TERM_SUGGESTIONS = {
-  // Gender-biased terms
-  'rockstar': 'highly skilled professional',
-  'ninja': 'expert',
-  'chairman': 'chairperson',
-  'mankind': 'humanity',
-  'manpower': 'workforce',
-  'manmade': 'artificial',
-  'man hours': 'work hours',
-  'guys': 'team members',
-  'businessmen': 'business people',
-  'foremen': 'supervisors',
-  'salesman': 'salesperson',
-  'salesmen': 'sales representatives',
-  'fireman': 'firefighter',
-  'policeman': 'police officer',
-  'workmanship': 'quality of work',
-  'strong': 'capable',
-  'assertive': 'confident',
-  'ambitious': 'goal-oriented',
-  'dominant': 'influential',
-  
-  // Age-biased terms
-  'young': 'early-career professional',
-  'recent graduate': 'early career professional',
-  'energetic': 'motivated',
-  'digital native': 'proficient with digital tools',
-  'fresh': 'innovative',
-  'junior': 'entry-level',
-  'seasoned professional': 'experienced professional',
-  'mature': 'experienced',
-  'veteran': 'long-term professional',
-  
-  // Racial terms
-  'native speaker': 'fluent in',
-  'cultural fit': 'aligned with our values',
-  'urban': 'metropolitan',
-  'ghetto': 'neighborhood',
-  'articulate': 'effective communicator',
-  'well-spoken': 'communicates clearly',
-  'westernized': 'familiar with specific contexts',
-  'mainstream': 'conventional',
-  'nontraditional': 'diverse',
-
-  // Physical terms
-  'able-bodied': 'qualified',
-  'physically fit': 'capable of performing job functions',
-  'attractive': 'professional',
-  'presentable appearance': 'professional appearance',
-  'stamina': 'consistent performance',
-  'high energy': 'enthusiastic',
-  'dynamic': 'adaptable',
-  'active lifestyle': 'engaged approach',
-
-  // Socioeconomic terms
-  'ivy league': 'qualified candidates',
-  'top-tier school': 'educational background',
-  'world-class university': 'relevant education',
-  'prestigious degree': 'relevant degree',
-  'elite institution': 'educational institution',
-  'traditional background': 'relevant experience'
-};
-
-const BIAS_EXPLANATIONS = {
-  'rockstar': 'This term often carries masculine connotations and can discourage some candidates.',
-  'ninja': 'This term often carries masculine connotations in workplace contexts.',
-  'chairman': 'This term uses gendered language; a neutral alternative is more inclusive.',
-  'mankind': 'This term unnecessarily genders humanity as a whole.',
-  'young': 'Age-specific terms may discourage older candidates from applying.',
-  'recent graduate': 'This may signal age discrimination against older workers.',
-  'energetic': 'Can be perceived as code for "young" and discourage older applicants.',
-  'native speaker': 'This can discriminate against non-native speakers who are nonetheless fluent.',
-  'cultural fit': 'This term can mask unconscious bias and homogeneous hiring practices.',
-  'manpower': 'This unnecessarily genders the workforce. "Workforce" is gender-neutral.',
-  'manmade': 'This term unnecessarily uses gendered language.',
-  'man hours': 'This term unnecessarily genders a neutral concept of work time.',
-  'guys': 'This term is masculine and excludes other genders.',
-  'businessmen': 'This term assumes business people are men.',
-  'digital native': 'This term implies age discrimination, favoring younger candidates.',
-  'physically fit': 'Unless directly job-relevant, this may discriminate against people with disabilities.',
-  'ivy league': 'This term favors candidates with specific socioeconomic privileges.',
-  'top-tier school': 'This may discriminate based on socioeconomic factors rather than skills.'
-};
-
-export function analyzeBias(text: string): BiasAnalysisResult {
-  const lowerText = text.toLowerCase();
-  const biasedTerms: string[] = [];
-  const suggestions: Record<string, string> = {};
-  const categorizedBias: Record<string, string[]> = {
-    gender: [],
-    age: [],
-    racial: [],
-    physical: [],
-    socio_economic: []
-  };
-  const explanation: Record<string, string> = {};
-
-  // Check for biased terms across all categories
-  Object.entries(BIASED_TERMS).forEach(([category, terms]) => {
-    terms.forEach(term => {
-      if (lowerText.includes(term.toLowerCase())) {
-        biasedTerms.push(term);
-        suggestions[term] = TERM_SUGGESTIONS[term] || 'neutral alternative';
-        categorizedBias[category].push(term);
-        explanation[term] = BIAS_EXPLANATIONS[term] || 
-          `This term may show ${category} bias and could discourage some qualified candidates.`;
-      }
-    });
-  });
-
-  // Calculate bias score - more sophisticated algorithm
-  // Weightings: gender (0.3), age (0.25), racial (0.3), physical (0.25), socio_economic (0.2)
-  const weights = {
-    gender: 0.3,
-    age: 0.25,
-    racial: 0.3,
-    physical: 0.25,
-    socio_economic: 0.2
-  };
-  
-  let weightedBiasScore = 0;
-  let totalWeight = 0;
-  
-  Object.entries(categorizedBias).forEach(([category, terms]) => {
-    if (terms.length > 0) {
-      // Calculate category bias score (capped at 1.0)
-      const categoryBiasScore = Math.min(terms.length * 0.2, 1.0);
-      weightedBiasScore += categoryBiasScore * weights[category];
-      totalWeight += weights[category];
-    }
-  });
-  
-  // Normalize bias score between 0 and 1
-  const biasScore = totalWeight > 0 ? weightedBiasScore / totalWeight : 0;
-
-  return {
-    biasedTerms,
-    suggestions,
-    biasScore,
-    categorizedBias,
-    explanation
-  };
+export interface Finding extends Entry {
+  group: Group;
+  start: number;
+  end: number;
+  found: string;
 }
 
-export function generateNeutralDescription(original: string, result: BiasAnalysisResult): string {
-  let revisedText = original;
-  
-  Object.entries(result.suggestions).forEach(([biasedTerm, suggestion]) => {
-    // Case-insensitive global replacement
-    const regex = new RegExp(biasedTerm, 'gi');
-    revisedText = revisedText.replace(regex, suggestion);
-  });
+const all = (Object.keys(phrases) as Group[])
+  .flatMap((group) => phrases[group].map((p) => ({ ...p, group })))
+  .sort((a, b) => b.term.length - a.term.length);
+const byTerm = new Map(all.map((p) => [p.term, p]));
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Whole words only, longest first: "suburban" and "strongly" are left alone.
+const pattern = new RegExp(`(?<![\\w-])(${all.map((p) => escape(p.term).replace(/ /g, "\\s+")).join("|")})(?![\\w-])`, "gi");
 
-  return revisedText;
+export function analyzeBias(text: string): Finding[] {
+  return [...text.matchAll(pattern)].map((m) => {
+    const entry = byTerm.get(m[0].toLowerCase().replace(/\s+/g, " "))!;
+    return { ...entry, found: m[0], start: m.index!, end: m.index! + m[0].length };
+  });
 }
+
+/** Swap one phrase, keeping capitals, commas and a/an right. */
+export function applyFinding(text: string, f: Finding): string {
+  let before = text.slice(0, f.start);
+  let after = text.slice(f.end);
+  let word = f.to;
+  const capital = /^\p{Lu}/u.test(f.found) && f.term !== "ivy league" || /(^|[.!?]\s+|\n)$/.test(before);
+  if (!word) {
+    after = after.replace(/^,?[ \t]+/, "");
+    if (!/^\w/.test(after)) before = before.replace(/[ \t]+$/, "");
+    if (capital) after = after.charAt(0).toUpperCase() + after.slice(1);
+  } else if (capital) {
+    word = word.charAt(0).toUpperCase() + word.slice(1);
+  }
+  const next = word || after;
+  before = before.replace(/\b(a)n?(\s+)$/i, (_, a: string, gap: string) => a + (/^[aeiou]/i.test(next) ? "n" : "") + gap);
+  return before + word + after;
+}
+
+/** Works from the end so earlier positions stay valid. */
+export const applyAll = (text: string, list: Finding[]) => [...list].sort((a, b) => b.start - a.start).reduce(applyFinding, text);

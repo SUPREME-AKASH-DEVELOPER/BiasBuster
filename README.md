@@ -1,73 +1,29 @@
-# Welcome to your Lovable project
+# BiasBuster
 
-## Project info
+Who does your job post leave out?
 
-**URL**: https://lovable.dev/projects/1bfa5db7-0ea4-4067-9034-0d62e7ad9edb
+Paste a job post and BiasBuster marks wording that tends to push people away: gendered words, age hints, "native speaker", "able-bodied", school names. Ten applicants stand on top of the editor. A group ducks out of sight while wording aimed against it remains, and pops back up when you fix it.
 
-## How can I edit this code?
+**Live:** https://bias-buster-wheat.vercel.app
 
-There are several ways of editing your application.
+## What it does
 
-**Use Lovable**
+- Marks phrases as you type and says why each one is there
+- Changes one phrase or all of them, keeping capitals and a/an right
+- Lets you keep a phrase you mean
+- Undo, copy and download
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/1bfa5db7-0ea4-4067-9034-0d62e7ad9edb) and start prompting.
+## What it doesn't do
 
-Changes made via Lovable will be committed automatically to this repo.
+It matches a fixed list in [`biasAnalyzer.ts`](src/utils/biasAnalyzer.ts). There is no AI and no sense of context, and it reads English only. A clean result doesn't prove a post is fair.
 
-**Use your preferred IDE**
+Everything runs in the browser. Nothing you paste is uploaded.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Run it
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/1bfa5db7-0ea4-4067-9034-0d62e7ad9edb) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Built with React, TypeScript, Vite and Tailwind CSS. The people are drawn in SVG by hand.
