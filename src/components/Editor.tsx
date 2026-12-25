@@ -91,8 +91,10 @@ export function Editor() {
   return (
     <div>
       <Crowd away={arrived ? away : nobody} />
-      <div className="relative z-10 grid overflow-hidden rounded-[2rem] bg-white shadow-[0_-2px_0_#1E1238] lg:grid-cols-[1.25fr_1fr]">
-        <div className="flex flex-col">
+      <div className="relative z-10 grid text-ink lift lg:grid-cols-[1.25fr_1fr]">
+        <span aria-hidden="true" className="tape paper p-pink -left-9 -top-2 -rotate-[38deg] max-md:hidden" />
+        <span aria-hidden="true" className="tape paper p-purple -right-6 -top-3 rotate-[24deg] max-md:hidden" />
+        <div className="paper p-beige flex flex-col rounded-l-lg max-lg:rounded-lg max-lg:rounded-b-none">
           <div className="relative flex-1">
             <div ref={mirror} aria-hidden="true" className={`${type} pointer-events-none absolute inset-0 text-transparent`}>
               {pieces.out}
@@ -112,10 +114,10 @@ export function Editor() {
               }}
               aria-label="Your job post"
               placeholder="Paste your job post here"
-              className={`${type} relative block min-h-[17rem] w-full resize-none overflow-hidden bg-transparent outline-none placeholder:text-ink/60`}
+              className={`${type} relative block min-h-[17rem] w-full resize-none overflow-hidden bg-transparent outline-none placeholder:text-ink/70`}
             />
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-ink/10 px-6 py-3 font-semibold md:px-10">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-ink/20 px-6 py-3 font-semibold md:px-10">
             <button type="button" className="link" disabled={empty} onClick={copy}>Copy</button>
             <button type="button" className="link" disabled={empty} onClick={download}>Download</button>
             <button type="button" className="link" disabled={!past.length} onClick={() => { setText(past[past.length - 1]); setPast((p) => p.slice(0, -1)); setActive(-1); }}>Undo</button>
@@ -124,28 +126,28 @@ export function Editor() {
             ) : (
               <button type="button" className="link" onClick={() => { setKept([]); write(""); field.current?.focus(); }}>Clear and paste mine</button>
             )}
-            <span role="status" className="text-ink/70">{said}</span>
+            <span role="status" className="text-ink/80">{said}</span>
           </div>
         </div>
 
-        <div className="flex flex-col border-t border-ink/10 bg-[#F6F2FF] lg:border-l lg:border-t-0">
+        <div className="flex flex-col paper p-pink fold-line rounded-r-lg max-lg:rounded-b-lg max-lg:rounded-r-none">
           <div className="flex min-h-[6.5rem] flex-wrap items-center justify-between gap-3 p-6">
             <p role="status" className="max-w-[18ch] text-2xl font-bold leading-tight">
               {empty ? "Waiting for a job post" : found.length ? `${count(found.length, "phrase")} could push ${count(away.size, "group")} away` : "Everyone's still in the room"}
             </p>
             {found.length > 1 && (
-              <button type="button" className="min-h-12 rounded-full bg-ink px-6 font-bold text-white hover:bg-[#C62F1B]" onClick={() => write(applyAll(text, found))}>Change them all</button>
+              <button type="button" className="min-h-12 rounded-full bg-ink px-6 font-bold text-milk transition-colors hover:bg-[#4d1f9e]" onClick={() => write(applyAll(text, found))}>Change them all</button>
             )}
           </div>
           {found.length > 0 ? (
-            <ul className="thin max-h-[30rem] flex-1 overflow-y-auto border-t border-ink/10 lg:max-h-[34rem]">
+            <ul className="thin max-h-[30rem] flex-1 overflow-y-auto border-t border-ink/20 lg:max-h-[34rem]">
               {found.map((f, i) => (
-                <li key={`${f.term}-${f.start}`} className={`border-b border-ink/10 p-6 transition-colors ${i === active ? "bg-white" : ""}`}>
-                  <button type="button" onClick={() => show(f, i)} className="block w-full text-left text-lg font-bold leading-snug">
+                <li key={`${f.term}-${f.start}`} className={`border-b border-ink/20 p-6 transition-colors ${i === active ? "bg-[#fff4ec]/70" : ""}`}>
+                  <button type="button" onClick={() => show(f, i)} className="-mt-2 block min-h-11 w-full text-left text-lg font-bold leading-snug">
                     <span style={{ color: groups[f.group].color }} className="line-through decoration-2">{f.found}</span>{" "}
                     {f.to ? <span>{f.to}</span> : <span className="font-medium">just cut it</span>}
                   </button>
-                  <p className="mt-1.5 max-w-[46ch] leading-relaxed text-ink/80">{f.why}</p>
+                  <p className="mt-1.5 max-w-[46ch] leading-relaxed text-ink/85">{f.why}</p>
                   <div className="mt-2 flex gap-5 font-semibold">
                     <button type="button" className="link" aria-label={`${f.to ? "Change" : "Cut"} ${f.found}`} onClick={() => write(applyFinding(text, f))}>{f.to ? "Change" : "Cut"}</button>
                     <button type="button" className="link" aria-label={`Keep ${f.found}`} onClick={() => setKept((k) => [...k, f.term])}>Keep</button>
@@ -155,7 +157,7 @@ export function Editor() {
             </ul>
           ) : (
             !empty && (
-              <p className="border-t border-ink/10 p-6 leading-relaxed text-ink/80">
+              <p className="border-t border-ink/20 p-6 leading-relaxed text-ink/85">
                 None of the phrases on the list are left in this post. That isn't proof it's fair, so ask someone unlike you to read it too.
                 {kept.length > 0 && (
                   <button type="button" className="link mt-3 block font-semibold" onClick={() => setKept([])}>Show the {count(kept.length, "phrase")} I kept</button>

@@ -2,7 +2,7 @@
 
 Who does your job post leave out?
 
-Paste a job post and BiasBuster marks wording that tends to push people away: gendered words, age hints, "native speaker", "able-bodied", school names. Ten applicants stand on top of the editor. A group ducks out of sight while wording aimed against it remains, and pops back up when you fix it.
+Paste a job post and BiasBuster marks wording that tends to push people away: gendered words, age hints, "native speaker", "able-bodied", school names. Ten paper applicants stand up out of the post like a pop-up book. A group folds flat while wording aimed against it remains, and stands back up when you fix it.
 
 **Live:** https://bias-buster-wheat.vercel.app
 
@@ -26,4 +26,4 @@ npm install
 npm run dev
 ```
 
-Built with React, TypeScript, Vite and Tailwind CSS. The people are drawn in SVG by hand.
+Built with React, TypeScript, Vite and Tailwind CSS. The people are drawn in SVG by hand, and all the paper on the page comes from one crumpled texture blended into each colour (`src/index.css`).

@@ -1,9 +1,9 @@
 export const groups = {
-  gender: { name: "Women", label: "Gendered words", color: "#C62F1B" },
-  age: { name: "Older and younger people", label: "Age", color: "#0E6B5C" },
-  background: { name: "People from elsewhere", label: "Culture and language", color: "#7A3FD0" },
-  ability: { name: "Disabled people", label: "Body and ability", color: "#1D5FD1" },
-  class: { name: "People without the 'right' school", label: "School and class", color: "#B5348B" },
+  gender: { name: "Women", label: "Gendered words", color: "#A82C5C", paper: "p-rose", dark: true },
+  age: { name: "Older and younger people", label: "Age", color: "#7A5320", paper: "p-tan", dark: false },
+  background: { name: "People from elsewhere", label: "Culture and language", color: "#6126C4", paper: "p-purple", dark: true },
+  ability: { name: "Disabled people", label: "Body and ability", color: "#4A4454", paper: "p-beige", dark: false },
+  class: { name: "People without the 'right' school", label: "School and class", color: "#84237A", paper: "p-pink", dark: false },
 } as const;
 
 export type Group = keyof typeof groups;

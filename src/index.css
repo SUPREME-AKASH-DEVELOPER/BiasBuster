@@ -2,31 +2,99 @@
 @tailwind components;
 @tailwind utilities;
 
-html { scroll-behavior: smooth; }
-body { @apply overflow-x-hidden bg-sun font-sans text-ink antialiased; }
+html { scroll-behavior: smooth; background: #0f0e12; }
+body { @apply overflow-x-hidden bg-table font-sans text-milk antialiased; }
 h1, h2 { text-wrap: balance; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-::selection { background: #1E1238; color: #fff; }
+::selection { background: #7a35ea; color: #fff; }
 
 @layer components {
   .link { @apply inline-flex min-h-11 items-center underline decoration-2 underline-offset-4 hover:decoration-4 disabled:opacity-40; }
 }
-.person { transition: transform 0.75s cubic-bezier(0.3, 1.35, 0.5, 1); }
+
+/* Paper: one crumpled texture blended into any colour. */
+.paper {
+  background-color: var(--b);
+  background-image: url("/paper/crumple.webp"), linear-gradient(155deg, var(--a), var(--b) 75%);
+  background-position: 30% 40%, 0 0;
+  background-size: max(100%, 60rem) auto, 100% 100%;
+  background-blend-mode: soft-light;
+}
+.p-table { --a: #302d35; --b: #1e1c22; }
+.p-black { --a: #4d4854; --b: #35313b; }
+.p-grey { --a: #6a6570; --b: #4b4751; }
+.p-beige { --a: #f1e7d6; --b: #dfd0b7; }
+.p-tan { --a: #d3bd99; --b: #b99f78; }
+.p-pink { --a: #f4cbd8; --b: #df9fb5; }
+.p-rose { --a: #c9517f; --b: #96305a; }
+.p-purple { --a: #8f45e2; --b: #5a209f; }
+.p-plum { --a: #5b2a86; --b: #34124f; }
+.lift { filter: drop-shadow(0 2px 2px rgb(8 5 14 / 0.4)) drop-shadow(0 12px 14px rgb(8 5 14 / 0.4)); }
+.tape {
+  position: absolute;
+  z-index: 3;
+  width: 7.5rem;
+  height: 2.1rem;
+  opacity: 0.94;
+  clip-path: polygon(0 0, 100% 0, 97.5% 20%, 100% 40%, 97.5% 60%, 100% 80%, 97.5% 100%, 0 100%, 2.5% 80%, 0 60%, 2.5% 40%, 0 20%);
+}
+
+.table-top { background-size: cover, 100% 100%; }
+
+/* ---------- The applicants: paper dolls in a pop-up book ---------- */
+.crowd { perspective: 900px; perspective-origin: 50% 20%; }
+.person {
+  isolation: isolate;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  transition: transform 0.95s cubic-bezier(0.3, 1.5, 0.45, 1), filter 0.6s;
+  filter: drop-shadow(0 2px 1px rgb(8 5 14 / 0.45)) drop-shadow(5px 7px 6px rgb(8 5 14 / 0.4));
+}
+.grain { fill: url(#grain); mix-blend-mode: soft-light; }
+.person[data-gone="true"] { transform: rotateX(-66deg); filter: brightness(0.5) saturate(0.7); transition-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5), ease; transition-duration: 0.5s, 0.5s; }
+.sway { animation: sway 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes sway { from { transform: rotate(-1.3deg); } to { transform: rotate(1.3deg); } }
+
+/* ---------- The post ---------- */
 .mark {
   color: transparent;
-  border-radius: 0.3em;
-  background: color-mix(in srgb, var(--c) 20%, transparent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 20%, transparent), 0 4px 0 -1px var(--c);
+  border-radius: 0.2em 0.45em 0.25em 0.4em;
+  background: color-mix(in srgb, var(--c) 24%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 24%, transparent), 0 4px 0 -1px var(--c);
 }
-.mark[data-on] { background: color-mix(in srgb, var(--c) 42%, transparent); }
-.swap { border-color: rgb(255 255 255 / 0.25); transition: background-color 0.25s, border-color 0.25s, transform 0.25s; }
-.swap:hover { border-color: #fff; }
-.swap:active { transform: scale(0.96); }
-.swap[aria-pressed="true"] { border-color: var(--c); background: var(--c); }
-.thin { scrollbar-width: thin; scrollbar-color: #1E123855 transparent; }
+.mark[data-on] { background: color-mix(in srgb, var(--c) 46%, transparent); }
+.thin { scrollbar-width: thin; scrollbar-color: #1d142055 transparent; }
+textarea:focus-visible { outline: 2px solid #1d142066; outline-offset: -8px; border-radius: 0.6rem; }
+.fold-line { position: relative; }
+.fold-line::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 2.5rem; background: linear-gradient(90deg, rgb(8 5 14 / 0.22), transparent); pointer-events: none; }
+@media (max-width: 1023px) { .fold-line::before { inset: 0 0 auto; width: auto; height: 1.6rem; background: linear-gradient(rgb(8 5 14 / 0.2), transparent); } }
+
+/* ---------- Every phrase on its own slip ---------- */
+.slip { display: block; min-height: 2.75rem; perspective: 700px; font-size: 1.125rem; font-weight: 600; line-height: 1.25; text-align: left; }
+.slip > span {
+  display: grid;
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem 0.6rem;
+  align-items: center;
+  background-size: 42rem auto, 100% 100%;
+  box-shadow: 0 1px 1px rgb(8 5 14 / 0.4), 0 5px 9px rgb(8 5 14 / 0.3);
+  transition: transform 0.2s;
+}
+.slip:hover > span { transform: translateY(-3px) rotate(-1deg); }
+.slip[aria-pressed="true"] > span { animation: turn 0.5s cubic-bezier(0.3, 1.3, 0.5, 1); }
+@keyframes turn { from { transform: rotateX(-92deg); } }
+
+/* ---------- The shredder ---------- */
+.shredder { position: relative; height: 24rem; overflow: hidden; }
+.shred-page { position: absolute; z-index: 1; top: calc(-1rem + var(--in) * 7.5rem); left: 50%; width: 15rem; height: 11.5rem; margin-left: -7.5rem; padding: 1.4rem; clip-path: inset(0 0 calc(var(--in) * 7rem) 0); }
+.shred-page i { display: block; height: 0.55rem; margin-bottom: 0.7rem; border-radius: 9px; background: #1d142033; }
+.shred-slot { position: absolute; z-index: 3; top: 9.5rem; left: 50%; width: 21rem; max-width: 100%; height: 3.4rem; border-radius: 0.8rem; translate: -50% 0; box-shadow: 0 1rem 1.6rem rgb(8 5 14 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.2); }
+.shred-slot::before { content: ""; position: absolute; inset: 0.65rem 2.4rem auto; height: 0.45rem; border-radius: 9px; background: #08060b; }
+.shred-strips { position: absolute; z-index: 2; top: 12.2rem; left: 50%; display: flex; width: 15rem; height: 9.5rem; margin-left: -7.5rem; gap: 2px; }
+.shred-strips span { flex: 1; transform: translateY(calc(-100% + var(--in) * 100%)) rotate(calc(var(--k) * 1.2deg * var(--in))); transform-origin: 50% 0; box-shadow: 1px 0 1px rgb(8 5 14 / 0.3); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
-textarea:focus-visible { outline: 2px solid #1E123866; outline-offset: -8px; border-radius: 1.75rem; }
